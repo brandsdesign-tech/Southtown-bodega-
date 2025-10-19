@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southtown Bodega - Part corner store, part deli, part hidden retro-game bar</title>
+    <meta name="description" content="Southtown Bodega is a San Antonio corner store, deli, and hidden retro-game bar in Lavaca—open daily for sandwiches, groceries, and good times.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hunter-green': '#2F4F2F',
+                        'warm-wood': '#8B4513',
+                        'cream': '#F7F5F3',
+                        'sage': '#9CAF88',
+                        'charcoal': '#2C2C2C',
+                        'vintage-orange': '#FF8C42'
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'retro': ['Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #2F4F2F 0%, #8B4513 100%);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .menu-preview-item {
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .backdrop-blur-custom {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #2F4F2F, #FF8C42);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .splide__slide img {
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .splide__slide:hover img {
+            transform: scale(1.05);
+        }
+        
+        .retro-border {
+            border: 3px solid #FF8C42;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 140, 66, 0.3);
+        }
+        
+        .gaming-accent {
+            background: linear-gradient(45deg, #FF8C42, #2F4F2F);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-body">
+    <!-- Particle Background -->
+    <div id="particle-background"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-custom bg-white bg-opacity-90 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-hunter-green rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">SB</span>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-xl text-charcoal">Southtown Bodega</h1>
+                        <p class="text-xs text-sage">Corner Store • Deli • Retro Games</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-charcoal hover:text-hunter-green font-medium transition-colors duration-200 border-b-2 border-hunter-green">Home</a>
+                    <a href="menu.html" class="text-charcoal hover:text-hunter-green font-medium transition-colors duration-200">Menu</a>
+                    <a href="about.html" class="text-charcoal hover:text-hunter-green font-medium transition-colors duration-200">About</a>
+                    <a href="location.html" class="text-charcoal hover:text-hunter-green font-medium transition-colors duration-200">Visit Us</a>
+                    <button onclick="showOrderModal()" class="bg-hunter-green text-white px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition-all duration-200 hover:scale-105">
+                        Order Now
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu md:hidden hidden absolute top-16 left-0 right-0 bg-white shadow-lg rounded-b-lg">
+                <div class="p-4 space-y-3">
+                    <a href="index.html" class="block text-charcoal hover:text-hunter-green font-medium py-2 border-b-2 border-hunter-green">Home</a>
+                    <a href="menu.html" class="block text-charcoal hover:text-hunter-green font-medium py-2">Menu</a>
+                    <a href="about.html" class="block text-charcoal hover:text-hunter-green font-medium py-2">About</a>
+                    <a href="location.html" class="block text-charcoal hover:text-hunter-green font-medium py-2">Visit Us</a>
+                    <button onclick="showOrderModal()" class="w-full bg-hunter-green text-white px-4 py-2 rounded-lg font-medium mt-4">
+                        Order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="resources/hero-exterior.jpg" alt="Southtown Bodega Exterior" class="w-full h-full object-cover hero-image">
+            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-on-scroll">
+                <h1 class="font-display text-5xl md:text-7xl font-bold text-white text-shadow mb-6">
+                    <span id="hero-typed"></span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white text-shadow mb-8 max-w-2xl mx-auto leading-relaxed">
+                    Part corner store, part deli, part hidden retro-game bar. Your neighborhood hangout where you can grab groceries, a sandwich, and play some Nintendo 64 in the back room.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="menu.html" class="bg-hunter-green text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all duration-200 hover:scale-105 shadow-lg">
+                        Grab a Sandwich
+                    </a>
+                    <a href="about.html" class="bg-vintage-orange text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all duration-200 hover:scale-105 shadow-lg">
+                        Play Some Games
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Three-in-One Concept -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-display text-4xl md:text-5xl font-bold gradient-text mb-4">
+                    Three Places in One
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    We're not just one thing - we're your neighborhood corner store, deli, and retro gaming lounge all rolled into one awesome spot.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Corner Store -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl shadow-lg animate-on-scroll">
+                    <div class="w-16 h-16 bg-hunter-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white text-2xl">🏪</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-charcoal mb-4">Corner Store</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Stock up on snacks, produce, dry goods, and household staples. We've got all your daily needs covered with that personal neighborhood touch.
+                    </p>
+                    <div class="text-sm text-hunter-green font-semibold">Daily Essentials • Local Favorites • Household Items</div>
+                </div>
+                
+                <!-- Deli -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl shadow-lg animate-on-scroll">
+                    <div class="w-16 h-16 bg-warm-wood rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white text-2xl">🥪</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-charcoal mb-4">Deli</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Grab our signature sandwiches like "No Reservations" and "The Lavaca," made fresh with quality ingredients and that homemade touch.
+                    </p>
+                    <div class="text-sm text-warm-wood font-semibold">Signature Sandwiches • Fresh Ingredients • Daily Specials</div>
+                </div>
+                
+                <!-- Retro Game Lounge -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl shadow-lg animate-on-scroll retro-border">
+                    <div class="w-16 h-16 bg-vintage-orange rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white text-2xl">🎮</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold gaming-accent mb-4">Retro Game Lounge</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Hidden in the back, our lounge features Nintendo 64, VHS tapes, old TVs, and free-play games. It's like stepping into your childhood basement!
+                    </p>
+                    <div class="text-sm text-vintage-orange font-semibold">Nintendo 64 • VHS Movies • Free Play Games</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Menu Preview -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-display text-4xl md:text-5xl font-bold gradient-text mb-4">
+                    Signature Sandwiches
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Try our famous sandwiches that have become neighborhood legends
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- No Reservations -->
+                <div class="menu-preview-item hover-lift bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="resources/hero-deli.jpg" alt="No Reservations Sandwich" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-hunter-green text-white px-3 py-1 rounded-full text-sm font-bold">
+                            $11.50
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-charcoal mb-2">No Reservations</h3>
+                        <p class="text-gray-600 mb-4">Our signature mortadella-style sandwich with all the fixings. A neighborhood favorite that lives up to its name - no reservations needed, just grab and enjoy!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm bg-vintage-orange text-white px-2 py-1 rounded-full">Signature</span>
+                            <button onclick="cafeApp.showItemDetails('no-reservations')" class="bg-hunter-green text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-200">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- The Lavaca -->
+                <div class="menu-preview-item hover-lift bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="resources/sandwich-1.jpg" alt="The Lavaca Sandwich" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-hunter-green text-white px-3 py-1 rounded-full text-sm font-bold">
+                            $12.25
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-charcoal mb-2">The Lavaca</h3>
+                        <p class="text-gray-600 mb-4">Premium roast beef with our house-made slaw on fresh bread. Named after our street because it's as authentic and welcoming as the neighborhood itself.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm bg-hunter-green text-white px-2 py-1 rounded-full">Local Favorite</span>
+                            <button onclick="cafeApp.showItemDetails('the-lavaca')" class="bg-hunter-green text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-200">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Night Special -->
+                <div class="menu-preview-item hover-lift bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="resources/sandwich-2.jpg" alt="Game Night Special" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-vintage-orange text-white px-3 py-1 rounded-full text-sm font-bold">
+                            $10.75
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-charcoal mb-2">Game Night Special</h3>
+                        <p class="text-gray-600 mb-4">The perfect gaming fuel - turkey, cheese, and all the classics. Easy to eat with one hand while you're dominating at Mario Kart!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm bg-vintage-orange text-white px-2 py-1 rounded-full">Gamer Fuel</span>
+                            <button onclick="cafeApp.showItemDetails('game-night')" class="bg-hunter-green text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-200">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 animate-on-scroll">
+                <a href="menu.html" class="inline-flex items-center bg-hunter-green text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all duration-200 hover:scale-105 shadow-lg">
+                    View Full Menu
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Retro Gaming Lounge Preview -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-display text-4xl md:text-5xl font-bold gradient-text mb-4">
+                    The Hidden Lounge
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Step through the back and discover our retro gaming paradise
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-on-scroll">
+                    <img src="resources/hero-lounge.jpg" alt="Retro Gaming Lounge" class="w-full h-96 object-cover rounded-xl shadow-lg retro-border">
+                </div>
+                <div class="animate-on-scroll">
+                    <h3 class="font-display text-3xl font-bold text-charcoal mb-6">Welcome to the Back Room</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-vintage-orange rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white text-sm">🎮</span>
+                            </div>
+                            <span class="text-lg">Nintendo 64 with classic games</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-vintage-orange rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white text-sm">📺</span>
+                            </div>
+                            <span class="text-lg">Vintage TVs and VHS movie nights</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-vintage-orange rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white text-sm">🎯</span>
+                            </div>
+                            <span class="text-lg">Free-play arcade games</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-vintage-orange rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white text-sm">🍻</span>
+                            </div>
+                            <span class="text-lg">Simple cocktails, shots, and cold beer</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mt-6 leading-relaxed">
+                        No fancy mixology here - just good drinks, great games, and the best nostalgia trip in San Antonio. The lounge opens at 4 PM daily for those who want to stay and play.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Call to Action -->
+    <section class="py-20 hero-gradient">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-on-scroll">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">
+                    Ready to Experience Southtown Bodega?
+                </h2>
+                <p class="text-xl text-white mb-8 max-w-2xl mx-auto">
+                    Come see why we're San Antonio's favorite neighborhood hangout. Grab a sandwich, grab a game, and stay a while - just like our tagline says!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="location.html" class="bg-white text-hunter-green px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all duration-200 hover:scale-105 shadow-lg">
+                        Find Our Location
+                    </a>
+                    <a href="about.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-hunter-green transition-all duration-200 hover:scale-105">
+                        Meet the Owners
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-12 h-12 bg-hunter-green rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">SB</span>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-2xl">Southtown Bodega</h3>
+                        <p class="text-sage">Corner Store • Deli • Retro Games</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                    Part corner store, part deli, part hidden retro-game bar. Your neighborhood hangout in San Antonio's Southtown.
+                </p>
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Southtown Bodega. All rights reserved. Made with ❤️ for our neighborhood.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
